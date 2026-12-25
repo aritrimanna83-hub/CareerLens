@@ -460,29 +460,74 @@ const analyzeResume = async (req, res) => {
         );
 
         // 2. Detect technical skills
-        const skillList = [
-            "Java", "Python", "JavaScript", "C++", "C",
-            "HTML", "CSS", "React", "Node.js", "Express",
-            "MongoDB", "MySQL", "SQL", "Machine Learning",
-            "Artificial Intelligence", "Data Science",
-            "Git", "GitHub", "PHP", "Django", "Flask", "AWS",
-            "Pandas", "NumPy", "TensorFlow", "PyTorch",
-            "Matplotlib", "Scikit-learn", "R", "Data Analysis"
-        ];
+        
+// =====================================
+// 2. DETECT TECHNICAL SKILLS
+// =====================================
 
-        const detectedSkills = skillList.filter(skill => {
-            const escapedSkill = skill.replace(
-                /[.*+?^${}()|[\]\\]/g,
-                "\\$&"
-            );
+const skillList = [
+    "Java",
+    "Python",
+    "JavaScript",
+    "C++",
+    "HTML",
+    "CSS",
+    "React",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "MySQL",
+    "SQL",
+    "Machine Learning",
+    "Artificial Intelligence",
+    "Data Science",
+    "Git",
+    "GitHub",
+    "PHP",
+    "Django",
+    "Flask",
+    "AWS",
+    "Pandas",
+    "NumPy",
+    "TensorFlow",
+    "PyTorch",
+    "Matplotlib",
+    "Scikit-learn",
+    "R",
+    "Data Analysis"
+];
 
-            const regex = new RegExp(
-                `(^|[^a-z0-9])${escapedSkill}([^a-z0-9]|$)`,
-                "i"
-            );
+const detectedSkills = skillList.filter(skill => {
+    const escapedSkill = skill.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        "\\$&"
+    );
 
-            return regex.test(text);
-        });
+    const regex = new RegExp(
+        `\\b${escapedSkill}\\b`,
+        "i"
+    );
+
+    return regex.test(text);
+});
+
+// Detect C programming only with programming-related context
+const cProgrammingPatterns = [
+    /\bC\s+programming\b/i,
+    /\bprogramming\s+(?:language\s+)?C\b/i,
+    /\blanguage\s*:\s*C\b/i,
+    /\bC\s+language\b/i,
+    /\bC\s*\(\s*programming\s*\)/i
+];
+
+const hasCProgramming = cProgrammingPatterns.some(
+    pattern => pattern.test(text)
+);
+
+if (hasCProgramming) {
+    detectedSkills.push("C");
+}
+
 
         // 3. Generate basic suggestions
         const suggestions = [];
