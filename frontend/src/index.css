@@ -1,0 +1,139 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --font-heading: 'Manrope', sans-serif;
+
+  /* Main palette */
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-soft: #f0f3f8;
+  --text: #202b3c;
+  --muted: #78869a;
+  --border: #e5eaf1;
+
+  /* Accent colours */
+  --accent: #315fce;
+  --accent-hover: #244cae;
+  --accent-soft: #edf2ff;
+  --teal: #168b83;
+
+  /* Compatibility with existing page styles */
+  --card-bg: var(--surface);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --border-color: var(--border);
+  --input-bg: var(--surface);
+  --hover-bg: var(--surface-soft);
+
+  --shadow: 0 5px 20px rgba(31, 45, 70, 0.045);
+  --shadow-hover: 0 12px 30px rgba(31, 45, 70, 0.09);
+  --radius: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: #dce6ff;
+  color: #244cae;
+}
+
+/* DARK THEME */
+
+[data-theme="dark"] {
+  --bg: #151c27;
+  --surface: #1d2735;
+  --surface-soft: #263345;
+  --text: #edf2f8;
+  --muted: #a0aec0;
+  --border: #344255;
+
+  --accent: #86a8ff;
+  --accent-hover: #a7beff;
+  --accent-soft: #293954;
+  --teal: #48bdb1;
+
+  --shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+  --shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.24);
+}
+
+[data-theme="dark"] ::selection {
+  background: #344c7d;
+  color: #ffffff;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.auth-loading {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

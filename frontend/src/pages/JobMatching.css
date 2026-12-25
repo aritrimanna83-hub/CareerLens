@@ -1,0 +1,313 @@
+.jm-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 30px;
+  color: var(--text-primary, #202938);
+}
+
+.jm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.jm-header h1 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.jm-header p {
+  color: var(--text-secondary, #77808d);
+  line-height: 1.6;
+}
+
+.jm-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #4266bd !important;
+}
+
+.jm-header-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #eaf0ff;
+  color: #315dbb;
+}
+
+.jm-panel,
+.jm-skill-card,
+.jm-score-card,
+.jm-suggestions {
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 13px;
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.jm-section-title,
+.jm-skill-heading,
+.jm-suggestion-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: #315dbb;
+}
+
+.jm-section-title h2,
+.jm-skill-heading h3,
+.jm-suggestion-heading h3 {
+  color: var(--text-primary, #202938);
+  font-size: 17px;
+  margin: 0;
+}
+
+.jm-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 20px 0 9px;
+}
+
+.jm-select,
+.jm-textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border-color, #dfe3e9);
+  border-radius: 8px;
+  background: var(--input-bg, #fff);
+  color: var(--text-primary, #202938);
+  font: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.jm-select:focus,
+.jm-textarea:focus {
+  border-color: #4266bd;
+  box-shadow: 0 0 0 3px rgba(66, 102, 189, 0.1);
+}
+
+.jm-textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.jm-selected-info,
+.jm-no-skills {
+  font-size: 12px;
+  color: var(--text-secondary, #77808d);
+}
+
+.jm-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #315dbb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jm-submit:hover {
+  background: #244b9e;
+}
+
+.jm-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.jm-error,
+.jm-empty {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  margin-top: 15px;
+  border-radius: 8px;
+  background: #fff2f0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.jm-empty {
+  background: #f5f7fa;
+  color: var(--text-secondary, #77808d);
+}
+
+.jm-empty p {
+  margin-bottom: 0;
+}
+
+.jm-loading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+  color: var(--text-secondary, #77808d);
+}
+
+.jm-spinner {
+  animation: jm-spin 1s linear infinite;
+}
+
+@keyframes jm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.jm-results {
+  margin-top: 30px;
+}
+
+.jm-result-header {
+  margin-bottom: 20px;
+}
+
+.jm-result-header h2 {
+  margin: 7px 0;
+}
+
+.jm-result-header p {
+  color: var(--text-secondary, #77808d);
+  font-size: 13px;
+}
+
+.jm-score-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.jm-score-label {
+  font-size: 13px;
+  color: var(--text-secondary, #77808d);
+}
+
+.jm-score-number {
+  font-size: 42px;
+  font-weight: 700;
+  margin: 8px 0;
+  color: #315dbb;
+}
+
+.jm-score-card p {
+  font-size: 13px;
+  color: var(--text-secondary, #77808d);
+}
+
+.jm-progress {
+  height: 9px;
+  width: 100%;
+  background: #e9edf3;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.jm-progress-fill {
+  height: 100%;
+  background: #315dbb;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.jm-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.jm-skill-heading {
+  margin-bottom: 16px;
+}
+
+.jm-skill-heading.missing {
+  color: #d04b4b;
+}
+
+.jm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.jm-tag {
+  display: inline-flex;
+  padding: 7px 11px;
+  border-radius: 6px;
+  background: #edf1f7;
+  color: #40516b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.jm-tag-success {
+  background: #e8f6ed;
+  color: #247747;
+}
+
+.jm-tag-missing {
+  background: #fff0ed;
+  color: #b8473e;
+}
+
+.jm-required-card h3 {
+  margin: 0 0 18px;
+  font-size: 16px;
+}
+
+.jm-suggestions {
+  background: #f7f9fc;
+}
+
+.jm-suggestion-heading {
+  margin-bottom: 12px;
+}
+
+.jm-suggestions ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+.jm-suggestions li,
+.jm-suggestions p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-secondary, #667085);
+}
+
+@media (max-width: 700px) {
+  .jm-page {
+    padding: 18px;
+  }
+
+  .jm-header h1 {
+    font-size: 24px;
+  }
+
+  .jm-skill-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jm-panel,
+  .jm-skill-card,
+  .jm-score-card,
+  .jm-suggestions {
+    padding: 17px;
+  }
+}
